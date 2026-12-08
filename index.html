@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+
+<title>Personal Portfolio | Creative Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --bg: #08090d;
+  --surface: #11131b;
+  --surface2: #171925;
+  --silver: #c7cbd5;
+  --muted: #858a99;
+  --white: #f4f5fa;
+  --indigo: #655bff;
+  --neon: #9690ff;
+  --line: rgba(255,255,255,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--indigo);
+  color: white;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+.mouse-light {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(
+    circle,
+    rgba(101,91,255,.12),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%,-50%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+
+.orb.one {
+  width: 200px;
+  height: 200px;
+  background: rgba(101,91,255,.12);
+  top: 20%;
+  right: 5%;
+}
+
+.orb.two {
+  width: 120px;
+  height: 120px;
+  background: rgba(90,120,255,.09);
+  bottom: 10%;
+  left: 5%;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-35px) translateX(20px); }
+}
+
+.cursor {
+  width: 9px;
+  height: 9px;
+  background: white;
+  position: fixed;
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+}
+
+.cursor-ring {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--neon);
+  border-radius: 50%;
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: width .3s, height .3s;
+}
+
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  background: rgba(8,9,13,.82);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--neon);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--silver);
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--neon);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+
+section:not(.hero) {
+  padding: 110px 9%;
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 55px;
+}
+
+.section-number {
+  font: 11px 'DM Mono', monospace;
+  color: var(--neon);
+  letter-spacing: 2px;
+}
+
+.section-title {
+  font-size: clamp(40px,6vw,78px);
+  letter-spacing: -4px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.section-title span {
+  color: var(--neon);
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 450px;
+  margin-top: 20px;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 150px 9% 90px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  right: -220px;
+  top: 5%;
+  border-radius: 50%;
+  border: 1px solid rgba(130,120,255,.16);
+  box-shadow: 0 0 120px rgba(101,91,255,.08);
+  animation: rotate 35s linear infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  right: -120px;
+  top: 15%;
+  border-radius: 50%;
+  border: 1px dashed rgba(130,120,255,.2);
+  animation: rotate 45s linear infinite reverse;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: var(--silver);
+  font-size: 11px;
+  margin-bottom: 35px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8bffb4;
+  box-shadow: 0 0 12px #8bffb4;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .3; box-shadow: 0 0 2px #8bffb4; }
+}
+
+.eyebrow {
+  color: var(--neon);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(65px,11vw,140px);
+  line-height: .86;
+  letter-spacing: -8px;
+  font-weight: 600;
+}
+
+.hero .outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #a9a9c0;
+}
+
+.hero .accent {
+  color: var(--neon);
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-top: 45px;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 380px;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid var(--neon);
+  padding: 16px 25px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .4s;
+}
+
+.primary-btn:hover {
+  background: var(--indigo);
+  box-shadow: 0 0 30px rgba(101,91,255,.4);
+  transform: translateY(-4px);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 100px;
+}
+
+.photo-wrap {
+  position: relative;
+  max-width: 390px;
+  width: 100%;
+  margin: auto;
+  padding: 12px;
+  border: 1px solid var(--neon);
+  background: linear-gradient(135deg,#27234b,#11131b,#252a42);
+  transform: rotate(-3deg);
+  transition: .5s;
+}
+
+.photo-wrap:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(150,144,255,.25);
+  animation: framePulse 4s infinite;
+}
+
+@keyframes framePulse {
+  50% { transform: translate(8px,8px); opacity: .3; }
+}
+
+.photo-wrap img {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(25%);
+}
+
+.photo-label {
+  position: absolute;
+  bottom: 30px;
+  right: -30px;
+  padding: 14px 18px;
+  background: var(--indigo);
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: 1px;
+}
+
+.about-text h3 {
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.about-text h3 span {
+  color: var(--neon);
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: flex;
+  gap: 45px;
+  margin-top: 40px;
+}
+
+.stat h4 {
+  font-size: 35px;
+  font-weight: 500;
+}
+
+.stat p {
+  color: var(--muted);
+  font: 10px 'DM Mono',monospace;
+  margin-top: 5px;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.skill {
+  padding: 30px 22px;
+  background: linear-gradient(145deg,#171925,#0d0f16);
+  border: 1px solid var(--line);
+  transition: .4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill::before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 0;
+  background: var(--neon);
+  left: 0;
+  top: 0;
+  transition: .5s;
+}
+
+.skill:hover::before {
+  width: 100%;
+}
+
+.skill:hover {
+  transform: translateY(-8px);
+  border-color: var(--neon);
+  background: #1b1932;
+}
+
+.skill span {
+  color: var(--neon);
+  font: 11px 'DM Mono',monospace;
+}
+
+.skill h3 {
+  margin-top: 25px;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.skill p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.education-list {
+  max-width: 850px;
+  margin-top: 55px;
+  position: relative;
+}
+
+.education-list::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(var(--neon),transparent);
+}
+
+.education-item {
+  position: relative;
+  padding-left: 50px;
+  padding-bottom: 50px;
+}
+
+.education-item:last-child {
+  padding-bottom: 0;
+}
+
+.education-item::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 5px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--neon);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 15px var(--indigo);
+}
+
+.education-card {
+  padding: 28px;
+  background: linear-gradient(120deg,#151724,#0d0f16);
+  border: 1px solid var(--line);
+  transition: .4s;
+}
+
+.education-card:hover {
+  border-color: var(--neon);
+  transform: translateX(8px);
+}
+
+.education-card small {
+  color: var(--neon);
+  font: 11px 'DM Mono',monospace;
+  letter-spacing: 2px;
+}
+
+.education-card h3 {
+  font-size: 23px;
+  font-weight: 500;
+  margin: 15px 0 8px;
+}
+
+.education-card h4 {
+  color: var(--silver);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.education-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 25px;
+  margin-top: 50px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+  transition: .4s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--neon);
+  box-shadow: 0 15px 40px rgba(75,65,190,.12);
+}
+
+.project-image {
+  height: 300px;
+  overflow: hidden;
+  position: relative;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .8s;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.08);
+}
+
+.project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent,rgba(8,9,13,.5));
+}
+
+.project-info {
+  padding: 25px;
+}
+
+.project-info small {
+  color: var(--neon);
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: 2px;
+}
+
+.project-info h3 {
+  font-size: 25px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project-arrow {
+  position: absolute;
+  right: 25px;
+  bottom: 28px;
+  color: var(--neon);
+  font-size: 22px;
+}
+
+.recommendation-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+  margin-top: 50px;
+}
+
+.recommendation-card {
+  padding: 32px;
+  background: linear-gradient(145deg,#171925,#0c0e15);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: .4s;
+}
+
+.recommendation-card:hover {
+  border-color: var(--neon);
+  transform: translateY(-7px);
+}
+
+.quote-icon {
+  font-size: 50px;
+  line-height: 1;
+  color: var(--neon);
+  opacity: .7;
+}
+
+.recommendation-card blockquote {
+  color: var(--silver);
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 20px 0 30px;
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.reviewer-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--indigo),#25233d);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.reviewer h4 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.reviewer p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.contact-section {
+  background: radial-gradient(
+    ellipse at 80% 50%,
+    rgba(86,70,210,.14),
+    transparent 55%
+  );
+}
+
+.contact-heading {
+  font-size: clamp(60px,10vw,130px);
+  line-height: .9;
+  letter-spacing: -7px;
+  font-weight: 500;
+}
+
+.contact-heading span {
+  color: transparent;
+  -webkit-text-stroke: 1px #aaa5cf;
+}
+
+.contact-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-top: 65px;
+}
+
+.contact-content > p {
+  max-width: 350px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  width: 50%;
+}
+
+.contact-link {
+  padding: 20px;
+  border: 1px solid var(--line);
+  transition: .3s;
+  overflow-wrap: anywhere;
+}
+
+.contact-link:hover {
+  border-color: var(--neon);
+  background: rgba(101,91,255,.1);
+  transform: translateY(-4px);
+}
+
+.contact-link small {
+  display: block;
+  font: 10px 'DM Mono',monospace;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.contact-link strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+footer {
+  padding: 30px 9%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: 1px;
+}
+
+.back-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--neon);
+  background: #11131b;
+  color: white;
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+}
+
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-content {
+  animation: heroEnter 1.2s ease both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media(max-width: 900px) {
+  .about-grid { gap: 50px; }
+  .skills { grid-template-columns: repeat(2,1fr); }
+  section:not(.hero) { padding: 90px 7%; }
+}
+
+@media(max-width: 650px) {
+
+  body { cursor: auto; }
+
+  .cursor,
+  .cursor-ring,
+  .mouse-light { display: none; }
+
+  header { padding: 18px 6%; }
+
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 30px 7%;
+    flex-direction: column;
+    background: #101219;
+    border-bottom: 1px solid var(--line);
+    gap: 25px;
+  }
+
+  .nav-links.show { display: flex; }
+
+  .hero {
+    padding: 130px 7% 100px;
+    min-height: 95vh;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px,14vw,90px);
+    letter-spacing: -5px;
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  section:not(.hero) { padding: 80px 7%; }
+
+  .section-title { letter-spacing: -2px; }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 65px;
+  }
+
+  .photo-wrap { max-width: 300px; }
+  .photo-wrap img { height: 380px; }
+
+  .about-text h3 { font-size: 26px; }
+  .stats { gap: 25px; }
+
+  .skills { gap: 10px; }
+  .skill { padding: 22px 15px; }
+
+  .education-card { padding: 22px; }
+
+  .project-grid { grid-template-columns: 1fr; }
+  .project-image { height: 240px; }
+
+  .recommendation-grid { grid-template-columns: 1fr; }
+
+  .recommendation-card { padding: 25px; }
+
+  .contact-heading {
+    font-size: 65px;
+    letter-spacing: -4px;
+  }
+
+  .contact-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-links {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding: 25px 7%;
+    flex-direction: column;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="mouse-light"></div>
+
+<header>
+  <a href="#" class="logo">S.<span>JAMIL</span></a>
+
+  <button class="menu-btn" aria-label="Toggle navigation">☰</button>
+
+  <ul class="nav-links">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#skills">SKILLS</a></li>
+    <li><a href="#education">EDUCATION</a></li>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#recommendations">REVIEWS</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+
+</header>
+
+<section class="hero" id="home">
+
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <div class="hero-content">
+
+    <div class="availability"><span class="dot"></span>AVAILABLE FOR OPPORTUNITIES</div>
+
+    <p class="eyebrow">HELLO, I'M A CREATIVE DEVELOPER,</p>
+
+    <h1>
+      THINK<br>
+      <span class="outline">BEYOND</span><br>
+      <span class="accent">LIMITS.</span>
+    </h1>
+
+    <div class="hero-bottom">
+
+      <p class="hero-description">
+        I create digital experiences that combine
+        thoughtful design, creative ideas and
+        modern technology.
+      </p>
+
+      <a href="#projects" class="primary-btn">
+        EXPLORE MY WORK ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="about">
+
+  <div class="section-top reveal">
+    <p class="section-number">01 — ABOUT ME</p>
+    <p class="section-number">A LITTLE INTRODUCTION</p>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="photo-wrap reveal">
+
+      <img
+        src="SJ.jpg"
+        alt="My profile picture">
+
+      <div class="photo-label">
+        SAYED JAMIL
+      </div>
+
+    </div>
+
+    <div class="about-text reveal">
+
+      <h3>
+        Not just building websites.
+        <span>Creating experiences.</span>
+      </h3>
+
+      <p>
+        Hi! I'm Sayed Jamil. I'm passionate about
+        technology, creative design and building
+        meaningful digital experiences.
+      </p>
+
+      <p>
+        I believe great design is not just about
+        how something looks, but also how it feels
+        and works. I love exploring new ideas,
+        learning modern technologies and turning
+        concepts into reality.
+      </p>
+
+      <a href="#contact" class="primary-btn">
+        LET'S CONNECT ↗
+      </a>
+
+      <div class="stats">
+
+        <div class="stat">
+          <h4>05+</h4>
+          <p>PROJECTS</p>
+        </div>
+
+        <div class="stat">
+          <h4>10+</h4>
+          <p>SKILLS</p>
+        </div>
+
+        <div class="stat">
+          <h4>∞</h4>
+          <p>CURIOSITY</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="skills">
+
+  <div class="section-top reveal">
+    <p class="section-number">02 — EXPERTISE</p>
+    <p class="section-number">WHAT I WORK WITH</p>
+  </div>
+
+  <h2 class="section-title reveal">
+    MY <span>TOOLKIT.</span>
+  </h2>
+
+  <p class="section-subtitle reveal">
+    Technologies and creative tools that I use
+    to bring ideas into reality.
+  </p>
+
+  <div class="skills reveal">
+
+    <div class="skill">
+      <span>01 / FRONTEND</span>
+      <h3>HTML5</h3>
+      <p>Semantic structure and accessible web layouts.</p>
+    </div>
+
+    <div class="skill">
+      <span>02 / STYLING</span>
+      <h3>CSS3</h3>
+      <p>Modern layouts, animations and responsive design.</p>
+    </div>
+
+    <div class="skill">
+      <span>03 / LOGIC</span>
+      <h3>JavaScript</h3>
+      <p>Interactive and dynamic web experiences.</p>
+    </div>
+
+    <div class="skill">
+      <span>04 / DESIGN</span>
+      <h3>UI / UX</h3>
+      <p>Clean interfaces and user-focused thinking.</p>
+    </div>
+
+    <div class="skill">
+      <span>05 / PROGRAMMING</span>
+      <h3>C#</h3>
+      <p>Programming fundamentals and application development.</p>
+    </div>
+
+    <div class="skill">
+      <span>06 / TOOLS</span>
+      <h3>Git & GitHub</h3>
+      <p>Version control and project collaboration.</p>
+    </div>
+
+    <div class="skill">
+      <span>07 / EDITOR</span>
+      <h3>VS Code</h3>
+      <p>Modern development environment and workflow.</p>
+    </div>
+
+    <div class="skill">
+      <span>08 / CREATIVE</span>
+      <h3>Problem Solving</h3>
+      <p>Analytical thinking and creative solutions.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="education">
+
+  <div class="section-top reveal">
+    <p class="section-number">03 — EDUCATION</p>
+    <p class="section-number">MY ACADEMIC JOURNEY</p>
+  </div>
+
+  <h2 class="section-title reveal">
+    THE <span>FOUNDATION.</span>
+  </h2>
+
+  <p class="section-subtitle reveal">
+    My academic journey, qualifications and
+    continuous learning experiences.
+  </p>
+
+  <div class="education-list">
+
+    <div class="education-item reveal">
+
+      <div class="education-card">
+
+        <small>ONGOING</small>
+
+        <h3>Professional Development</h3>
+
+        <h4>IsDB IT Scolarship Program</h4>
+
+        <p>
+          Learning web development, programming,
+          modern technologies and professional skills
+          through practical projects and continuous study.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="education-item reveal">
+
+      <div class="education-card">
+
+        <small>2022</small>
+
+        <h3>Bachelor's of Science</h3>
+
+        <h4>National University</h4>
+
+        <p>
+          Plant Biology
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="education-item reveal">
+
+      <div class="education-card">
+
+        <small>2018</small>
+
+        <h3>Higher Secondary Certificate</h3>
+
+        <h4>Motijheel Govt. Boys' School & College</h4>
+
+        <p>
+          Group: Science |
+          Result: 4.17
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="education-item reveal">
+
+      <div class="education-card">
+
+        <small>2016</small>
+
+        <h3>Secondary School Certificate</h3>
+
+        <h4>Darul Islam Alim Madrasah</h4>
+
+        <p>
+          Group: Science |
+          Result: 5.00
+        </p>
+
+      </div>
+
+    </div>
+
+    
+
+  </div>
+
+</section>
+
+
+<section id="projects">
+
+  <div class="section-top reveal">
+    <p class="section-number">04 — SELECTED WORK</p>
+    <p class="section-number">A FEW THINGS I'VE BUILT</p>
+  </div>
+
+  <h2 class="section-title reveal">
+    THE <span>ARCHIVE.</span>
+  </h2>
+
+  <p class="section-subtitle reveal">
+    A collection of experiments, creative concepts
+    and development projects.
+  </p>
+
+  <div class="project-grid">
+
+    <article class="project-card reveal">
+      <div class="project-image">
+        <img src="image_IT.jfif"
+             alt="Dashboard project">
+      </div>
+      <div class="project-info">
+        <small>01 / SQL SERVER</small>
+        <h3>IT Scolarship Program management</h3>
+        <p>A modern & easy to use management system for Scolarship program</p>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-image">
+        <img src="image_c.jfif"
+             alt="Creative design project">
+      </div>
+      <div class="project-info">
+        <small>02 / C#</small>
+        <h3>Smart Quiz Application</h3>
+        <p>A console application, where user can play quiz</p>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-image">
+        <img src="image_html.jfif"
+             alt="Development project">
+      </div>
+      <div class="project-info">
+        <small>03 / THTML, CSS, JavaScript</small>
+        <h3>My First Portfolio</h3>
+        <p>A productivity-focused digital portfolio with a minimal aesthetic.</p>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-image">
+        <img src="image_uc.jfif"
+             alt="Portfolio project">
+      </div>
+      <div class="project-info">
+        <small>04 / CREATIVE</small>
+        <h3>I'm working on it</h3>
+        <p>An experimental visual direction for a modern digital brand.</p>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- RECOMMENDATIONS SECTION -->
+<section id="recommendations">
+
+  <div class="section-top reveal">
+    <p class="section-number">05 — RECOMMENDATIONS</p>
+    <p class="section-number">WORDS FROM OTHERS</p>
+  </div>
+
+  <h2 class="section-title reveal">
+    KIND <span>WORDS.</span>
+  </h2>
+
+  <p class="section-subtitle reveal">
+    Feedback and recommendations from people
+    I've worked and learned with.
+  </p>
+
+  <div class="recommendation-grid">
+
+    <div class="recommendation-card reveal">
+
+      <div class="quote-icon">“</div>
+
+      <blockquote>
+       I am pleased to recommend Sayed Jamil, my student in the IsDB-BISEW IT Scholarship Programme. 
+       He has shown an interest in programming and software development, along with a willingness to
+       learn and improve his technical skills. I encourage him to continue learning, building practical
+       projects, and strengthening his problem-solving abilities. I wish him every success in his 
+       professional journey and future career in the IT industry.
+      </blockquote>
+
+      <div class="reviewer">
+
+        <div class="reviewer-avatar">A</div>
+
+        <div>
+          <h4>Md Aliul Islam</h4>
+          <p>Teacher + Mentor</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="recommendation-card reveal">
+
+      <div class="quote-icon">“</div>
+
+      <blockquote>
+        I am delighted to recommend Sayed Jamil, with whom I had the opportunity to study during our ASP.NET
+        course at Daffodil International Academy. ​During our time together, Jamil consistently demonstrated
+        a strong commitment to learning and professional growth. He developed a solid understanding of ASP.NET,
+        C#, Entity Framework, SQL Server, and the core concepts of web application development. His dedication
+        to completing tasks with care and his eagerness to explore new technologies reflected his passion for 
+        software development.  ​Jamil is not only technically capable but also a supportive and dependable 
+        colleague. He communicates effectively, collaborates well with others, and approaches challenges with 
+        a positive attitude. His willingness to learn from every experience and continuously improve his skills
+        makes him someone who will thrive in a professional development environment.
+      </blockquote>
+
+      <div class="reviewer">
+
+        <div class="reviewer-avatar">R</div>
+
+        <div>
+          <h4>Alman Hossain Roman</h4>
+          <p>Classmate</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="contact" class="contact-section">
+
+  <div class="section-top reveal">
+    <p class="section-number">06 — GET IN TOUCH</p>
+    <p class="section-number">OPEN FOR CONNECTIONS</p>
+  </div>
+
+  <h2 class="contact-heading reveal">
+    HAVE AN<br>
+    <span>IDEA?</span><br>
+    LET'S TALK.
+  </h2>
+
+  <div class="contact-content reveal">
+
+    <p>
+      Have a project, an opportunity or just want
+      to say hello? My inbox is always open.
+      Let's create something meaningful together.
+    </p>
+
+    <div class="contact-links">
+
+      <a class="contact-link" href="tel:+880 158190575">
+        <small>CALL ME ↗</small>
+        <strong>+880 158190575</strong>
+      </a>
+
+      <a class="contact-link" href="mailto:sayedjamil1010@gmail.com">
+        <small>EMAIL ME ↗</small>
+        <strong>sayedjamil1010@gmail.com</strong>
+      </a>
+
+      <a class="contact-link"
+         href="https://github.com/SAYED-JAMIL" target="_blank">
+        <small>GITHUB ↗</small>
+        <strong>https://github.com/SAYED-JAMIL</strong>
+      </a>
+
+      <a class="contact-link"
+         href="https://www.linkedin.com/in/sayed-jamil" target="_blank">
+        <small>LINKEDIN ↗</small>
+        <strong>https://www.linkedin.com/in/sayed-jamil/</strong>
+      </a>
+      
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <span>© 2026 SAYED JAMIL. ALL RIGHTS RESERVED.</span>
+
+  <span>DESIGNED WITH INTENTION. BUILT WITH PASSION.</span>
+
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#home" class="back-top" aria-label="Back to top">↑</a>
+
+<script>
+
+const cursor = document.querySelector('.cursor');
+const ring = document.querySelector('.cursor-ring');
+const light = document.querySelector('.mouse-light');
+
+let mouseX = 0;
+let mouseY = 0;
+let ringX = 0;
+let ringY = 0;
+
+if (window.matchMedia('(pointer: fine)').matches) {
+
+  window.addEventListener('mousemove', (e) => {
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+
+    light.style.left = mouseX + 'px';
+    light.style.top = mouseY + 'px';
+
+  });
+
+  function animateCursor() {
+
+    ringX += (mouseX - ringX) * 0.13;
+    ringY += (mouseY - ringY) * 0.13;
+
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+
+    requestAnimationFrame(animateCursor);
+
+  }
+
+  animateCursor();
+
+  document.querySelectorAll(
+    'a, button, .skill, .project-card, .recommendation-card'
+  ).forEach(el => {
+
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '65px';
+      ring.style.height = '65px';
+    });
+
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '35px';
+      ring.style.height = '35px';
+    });
+
+  });
+
+}
+
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('active');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+
+const menuBtn = document.querySelector('.menu-btn');
+const navLinks = document.querySelector('.nav-links');
+
+menuBtn.addEventListener('click', () => {
+
+  navLinks.classList.toggle('show');
+
+  menuBtn.textContent =
+    navLinks.classList.contains('show') ? '×' : '☰';
+
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    navLinks.classList.remove('show');
+    menuBtn.textContent = '☰';
+
+  });
+
+});
+
+const backTop = document.querySelector('.back-top');
+
+window.addEventListener('scroll', () => {
+
+  if (window.scrollY > 500) {
+    backTop.classList.add('show');
+  } else {
+    backTop.classList.remove('show');
+  }
+
+});
+
+</script>
+
+</body>
+</html>
